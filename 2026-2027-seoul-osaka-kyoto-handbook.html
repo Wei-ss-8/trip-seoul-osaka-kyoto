@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026-2027 首爾・大阪・京都 旅遊手冊</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #dbeafe;
+      --primary-soft: #eff6ff;
+      --accent: #0284c7;
+      --bg: #f3f7fc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --radius: 14px;
+      --shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 48px;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0284c7 100%);
+      color: #fff;
+      padding: 22px 16px 18px;
+      box-shadow: 0 4px 16px rgba(30, 58, 138, 0.22);
+    }
+    .header-inner { max-width: 980px; margin: 0 auto; }
+    header h1 { font-size: 1.45rem; font-weight: 700; letter-spacing: 0.4px; }
+    .trip-meta { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.84rem; }
+    .badge { background: rgba(255, 255, 255, 0.2); padding: 3px 10px; border-radius: 999px; }
+    .sync-bar { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .sync-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .sync-btn:hover { background: rgba(255, 255, 255, 0.3); }
+    .sync-tag { font-size: 0.78rem; background: rgba(15, 23, 42, 0.28); padding: 5px 10px; border-radius: 8px; }
+    .nav-wrap {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .nav-tabs {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 0 8px;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto;
+      background: none;
+      border: none;
+      padding: 13px 15px;
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+    }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { max-width: 980px; margin: 18px auto; padding: 0 14px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .section-title { font-size: 1.06rem; font-weight: 700; color: var(--primary-dark); margin: 16px 0 10px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+    .pill {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .card-title { font-size: 1.02rem; font-weight: 700; margin-bottom: 4px; }
+    .card-sub { font-size: 0.88rem; color: var(--muted); }
+    .timeline { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 10px; }
+    .day-pill {
+      flex: 0 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      text-align: center;
+      cursor: pointer;
+      min-width: 84px;
+    }
+    .day-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .d-date { font-weight: 700; font-size: 0.88rem; }
+    .d-city { font-size: 0.74rem; opacity: 0.88; margin-top: 2px; }
+    .banner {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+    .meals-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .meal-chip {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+    }
+    .itinerary-item {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .itinerary-item:last-child { border-bottom: none; }
+    .i-time { font-weight: 700; color: var(--primary); font-size: 0.9rem; }
+    .i-transport {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.75rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-right: 6px;
+    }
+    .i-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--text);
+    }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-sm { padding: 4px 9px; font-size: 0.78rem; border-radius: 6px; }
+    .btn-outline { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .summary-box {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-light);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+    .summary-box .label { font-size: 0.78rem; color: var(--muted); }
+    .summary-box .val { font-size: 1.1rem; font-weight: 700; color: var(--primary-dark); margin-top: 2px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { color: var(--muted); background: #f8fafc; }
+    .progress-wrap { background: var(--border); height: 10px; border-radius: 999px; overflow: hidden; margin: 8px 0 14px; }
+    .progress-bar { background: var(--primary); height: 100%; width: 0%; transition: width 0.25s; }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); }
+    .check-text { flex: 1; font-size: 0.94rem; }
+    .check-text.done { text-decoration: line-through; color: var(--muted); }
+    .empty-hint { text-align: center; color: var(--muted); padding: 18px 0; font-size: 0.9rem; }
+    .collab-box {
+      margin-top: 20px;
+      background: #fff;
+      border: 1px solid var(--primary-light);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .collab-box h3 { font-size: 1rem; color: var(--primary-dark); margin-bottom: 8px; }
+    .collab-box ol { padding-left: 20px; font-size: 0.88rem; }
+    .collab-box li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>2026-2027 首爾・大阪・京都 旅遊手冊</h1>
+      <div class="trip-meta">
+        <span class="badge">2026.12.25 – 2027.01.03（10天9夜）</span>
+        <span class="badge">旅遊人數：2 人</span>
+        <span class="badge">首爾 → 大阪 → 京都 → 大阪</span>
+      </div>
+      <div class="sync-bar">
+        <button class="sync-btn" onclick="exportData()">匯出 JSON 傳給旅伴</button>
+        <label class="sync-btn">
+          匯入旅伴更新
+          <input type="file" accept=".json" style="display:none" onchange="importData(event)" />
+        </label>
+        <button class="sync-btn" onclick="resetToImage()">重設為最新照片行程</button>
+        <span class="sync-tag">本機自動儲存（支援 JSON 同步）</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-wrap">
+    <nav class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('flights', this)">航班住宿</button>
+      <button class="tab-btn" onclick="switchTab('itinerary', this)">每日行程</button>
+      <button class="tab-btn" onclick="switchTab('transport', this)">交通</button>
+      <button class="tab-btn" onclick="switchTab('expenses', this)">記帳</button>
+      <button class="tab-btn" onclick="switchTab('packing', this)">行李準備</button>
+      <button class="tab-btn" onclick="switchTab('spots', this)">打卡地點</button>
+    </nav>
+  </div>
+
+  <main>
+    <!-- 1. 航班住宿 -->
+    <section id="tab-flights" class="tab-panel active">
+      <div class="section-title">航班資訊</div>
+      <div class="grid-2">
+        <div class="card">
+          <span class="pill">KE2026 · 去程</span>
+          <div class="card-title">台灣桃園 (TPE) → 韓國仁川 (ICN)</div>
+          <div class="card-sub">日期：2026/12/25（五）｜時間：12:25 – 15:50</div>
+        </div>
+        <div class="card">
+          <span class="pill">KE2117 · 跨國段</span>
+          <div class="card-title">韓國金浦 (GMP) → 日本關西 (KIX)</div>
+          <div class="card-sub">日期：2026/12/29（二）｜時間：09:25 – 11:15</div>
+        </div>
+        <div class="card">
+          <span class="pill">JX823 · 回程</span>
+          <div class="card-title">日本關西 (KIX) → 台灣桃園 (TPE)</div>
+          <div class="card-sub">日期：2027/01/03（日）｜時間：14:00 – 16:20</div>
+        </div>
+      </div>
+
+      <div class="section-title">住宿資訊</div>
+      <div class="grid-2">
+        <div class="card">
+          <span class="pill">12/25 – 12/29（4晚）｜首爾</span>
+          <div class="card-title">Oriens Hotel &amp; Residences Myeongdong</div>
+          <div class="card-sub">Check-in：15:00 ｜ Check-out：12:00</div>
+        </div>
+        <div class="card">
+          <span class="pill">12/29 – 12/30（1晚）｜大阪</span>
+          <div class="card-title">Hotel Geometiq Osaka Umeda</div>
+          <div class="card-sub">Check-in：15:00 ｜ Check-out：10:00</div>
+        </div>
+        <div class="card">
+          <span class="pill">12/30 – 01/01（2晚）｜京都</span>
+          <div class="card-title">Smile Hotel Kyoto-Shijo</div>
+          <div class="card-sub">Check-in：15:00 ｜ Check-out：11:00</div>
+        </div>
+        <div class="card">
+          <span class="pill">01/01 – 01/03（2晚）｜大阪</span>
+          <div class="card-title">東橫INN 大阪難波</div>
+          <div class="card-sub">Check-in：15:00 ｜ Check-out：10:00</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 每日行程 -->
+    <section id="tab-itinerary" class="tab-panel">
+      <div class="section-title">日期時間軸</div>
+      <div class="timeline" id="dateTimeline"></div>
+      <div class="card">
+        <div id="dayHotelBanner" class="banner"></div>
+        <div id="dayMealsRow" class="meals-row"></div>
+        <div id="itineraryList"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title" style="margin-top:0;">新增行程項目</div>
+        <div class="form-grid">
+          <input type="time" id="itTime" value="10:00" />
+          <select id="itTransport">
+            <option value="地鐵">地鐵</option>
+            <option value="巴士">巴士</option>
+            <option value="計程車">計程車</option>
+            <option value="步行">步行</option>
+            <option value="機場快線/電車">機場快線/電車</option>
+            <option value="飛機">飛機</option>
+          </select>
+          <input type="text" id="itSpot" placeholder="景點 / 活動名稱" />
+          <input type="text" id="itStay" placeholder="預計停留時間（例：2小時）" />
+        </div>
+        <button class="btn" onclick="addItinerary()">＋ 加入當天行程</button>
+      </div>
+    </section>
+
+    <!-- 3. 交通 -->
+    <section id="tab-transport" class="tab-panel">
+      <div class="section-title">交通方式與移動筆記</div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">韓國首爾（12/25 – 12/29）</div>
+          <p class="card-sub" style="margin-top:6px;">
+            • 仁川 → 明洞：AREX 機場快線或機場巴士。<br />
+            • 12/29 前往金浦：KE2117 為 09:25 起飛，建議提早出發。<br />
+            • 市區移動：T-money 交通卡搭配 Naver Map。
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-title">日本大阪・京都（12/29 – 01/03）</div>
+          <p class="card-sub" style="margin-top:6px;">
+            • 關西 → 梅田：JR 關空快速或機場利木津巴士。<br />
+            • 大阪 ↔ 京都：阪急電鐵（鄰近四條）或 JR 京都線。<br />
+            • 難波 → 關西：南海電鐵空港急行或 Rapi:t。
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title" style="margin-top:0;">自訂交通備忘</div>
+        <textarea id="transportNote" rows="4" placeholder="可紀錄交通卡餘額、天橋立/伊根預約資訊..." oninput="saveNote('transportNote')"></textarea>
+      </div>
+    </section>
+
+    <!-- 4. 記帳 -->
+    <section id="tab-expenses" class="tab-panel">
+      <div class="section-title">花費自動加總與雙人分帳</div>
+      <div class="summary-grid" id="expenseSummary"></div>
+      <div class="card" id="splitSummary" style="margin-bottom:14px;"></div>
+
+      <div class="card">
+        <div class="section-title" style="margin-top:0;">新增花費</div>
+        <div class="form-grid">
+          <input type="date" id="exDate" value="2026-12-25" />
+          <input type="text" id="exItem" placeholder="項目（例：午餐、門票）" />
+          <select id="exCategory" onchange="toggleCustomCategory()">
+            <option value="餐飲">餐飲</option>
+            <option value="住宿">住宿</option>
+            <option value="交通">交通</option>
+            <option value="門票">門票</option>
+            <option value="伴手禮">伴手禮</option>
+            <option value="custom">自行輸入...</option>
+          </select>
+          <input type="text" id="exCustomCategory" placeholder="輸入自訂分類" style="display:none;" />
+          <input type="number" id="exAmount" placeholder="金額" min="0" step="any" />
+          <select id="exCurrency">
+            <option value="TWD">TWD</option>
+            <option value="KRW">KRW</option>
+            <option value="JPY">JPY</option>
+          </select>
+          <input type="text" id="exPayer" placeholder="誰付款" value="旅伴A" />
+        </div>
+        <button class="btn" onclick="addExpense()">＋ 新增記帳</button>
+      </div>
+
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>日期</th>
+              <th>項目</th>
+              <th>分類</th>
+              <th>金額</th>
+              <th>付款人</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="expenseTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. 行李準備 -->
+    <section id="tab-packing" class="tab-panel">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="section-title" style="margin:0;">行李準備清單</span>
+          <span id="packingPercent" style="font-weight:700; color:var(--primary);">0%</span>
+        </div>
+        <div class="progress-wrap"><div class="progress-bar" id="packingBar"></div></div>
+        <div style="display:flex; gap:8px; margin-bottom:14px;">
+          <input type="text" id="packInput" placeholder="新增行李項目..." onkeypress="if(event.key==='Enter') addPacking()" />
+          <button class="btn" onclick="addPacking()" style="white-space:nowrap;">＋ 新增</button>
+        </div>
+        <div id="packingList"></div>
+      </div>
+    </section>
+
+    <!-- 6. 打卡地點 -->
+    <section id="tab-spots" class="tab-panel">
+      <div class="card">
+        <div class="section-title" style="margin-top:0;">新增打卡地點</div>
+        <div class="form-grid">
+          <select id="spotCity">
+            <option value="首爾">首爾</option>
+            <option value="大阪">大阪</option>
+            <option value="京都">京都</option>
+          </select>
+          <input type="text" id="spotName" placeholder="景點 / 餐廳名稱" />
+          <input type="text" id="spotNote" placeholder="備註 / 網址" />
+        </div>
+        <button class="btn" onclick="addSpot()">＋ 新增打卡點</button>
+      </div>
+      <div class="grid-2" id="spotsGrid"></div>
+    </section>
+
+    <!-- 共編需求與操作說明 -->
+    <div class="collab-box">
+      <h3>同行人共編需求與操作方式</h3>
+      <ol>
+        <li><strong>核心需求</strong>：兩位旅伴可在手機上同步檢視與更新每日行程、記帳分帳、行李勾選與打卡地點，並避免彼此修改被覆蓋。</li>
+        <li><strong>免架站同步（目前啟用）</strong>：點擊上方「匯出 JSON 傳給旅伴」，對方在自己的手機點「匯入旅伴更新」即可同步。</li>
+        <li><strong>即時線上共編（進階）</strong>：將此 HTML 部署至 GitHub Pages 或 Netlify，並接入 Firebase Realtime Database，即可實現雙人即時雲端同步。</li>
+      </ol>
+    </div>
+  </main>
+
+  <script>
+    const DAYS = [
+      { key: "12-25", label: "12/25 (五)", city: "首爾", hotel: "Oriens Hotel & Residences Myeongdong (15:00入住)", breakfast: "家", lunch: "機上", dinner: "市區自理" },
+      { key: "12-26", label: "12/26 (六)", city: "首爾", hotel: "Oriens Hotel & Residences Myeongdong", breakfast: "飯店", lunch: "自理", dinner: "自理" },
+      { key: "12-27", label: "12/27 (日)", city: "首爾", hotel: "Oriens Hotel & Residences Myeongdong", breakfast: "飯店", lunch: "自理", dinner: "自理" },
+      { key: "12-28", label: "12/28 (一)", city: "首爾", hotel: "Oriens Hotel & Residences Myeongdong", breakfast: "飯店", lunch: "自理", dinner: "自理" },
+      { key: "12-29", label: "12/29 (二)", city: "首爾→大阪", hotel: "Hotel Geometiq Osaka Umeda (15:00入住)", breakfast: "飯店", lunch: "自理", dinner: "自理" },
+      { key: "12-30", label: "12/30 (三)", city: "大阪→京都", hotel: "Smile Hotel Kyoto-Shijo (15:00入住)", breakfast: "飯店", lunch: "梅田", dinner: "四條河原町" },
+      { key: "12-31", label: "12/31 (四)", city: "京都", hotel: "Smile Hotel Kyoto-Shijo", breakfast: "飯店", lunch: "自理", dinner: "八坂神社周邊" },
+      { key: "01-01", label: "01/01 (五)", city: "京都→大阪", hotel: "東橫INN 大阪難波 (15:00入住)", breakfast: "飯店", lunch: "祇園/四條河原町", dinner: "難波" },
+      { key: "01-02", label: "01/02 (六)", city: "大阪", hotel: "東橫INN 大阪難波", breakfast: "飯店", lunch: "自理", dinner: "心齋橋/道頓堀" },
+      { key: "01-03", label: "01/03 (日)", city: "大阪→台灣", hotel: "溫暖的家（10:00前退房）", breakfast: "飯店", lunch: "自理", dinner: "返抵台灣" }
+    ];
+
+    const DEFAULT_DATA = {
+      itinerary: {
+        "12-25": [
+          { time: "11:00", transport: "飛機", spot: "TPE->ICN KE2026 (12:25-15:50)", stay: "3小時25分" },
+          { time: "16:00", transport: "機場快線/電車", spot: "到首爾 / 辦理飯店入住", stay: "1.5小時" },
+          { time: "19:00", transport: "地鐵", spot: "光化門耶誕市集", stay: "2小時" }
+        ],
+        "12-26": [
+          { time: "09:00", transport: "地鐵", spot: "望遠市場", stay: "2小時" },
+          { time: "11:00", transport: "地鐵", spot: "弘大", stay: "4小時" },
+          { time: "16:00", transport: "地鐵", spot: "明洞", stay: "2.5小時" },
+          { time: "19:00", transport: "地鐵", spot: "漢江聖誕市集", stay: "2小時" }
+        ],
+        "12-27": [
+          { time: "09:00", transport: "地鐵", spot: "聖水洞", stay: "4小時" },
+          { time: "14:00", transport: "地鐵", spot: "加山數碼園區", stay: "3-4小時" },
+          { time: "19:00", transport: "地鐵", spot: "永登浦聖誕村", stay: "2小時" }
+        ],
+        "12-28": [
+          { time: "10:00", transport: "地鐵", spot: "安國(newmix)", stay: "3-4小時" },
+          { time: "16:00", transport: "步行", spot: "清溪川(寶可夢)", stay: "2小時" },
+          { time: "19:00", transport: "地鐵", spot: "市廳(溜冰)", stay: "1.5小時" },
+          { time: "21:00", transport: "地鐵", spot: "首爾站(樂天超市)", stay: "1.5小時" }
+        ],
+        "12-29": [
+          { time: "09:00", transport: "飛機", spot: "GMP->KIX KE2117 (09:25-11:15)", stay: "1小時50分" },
+          { time: "13:00", transport: "機場快線/電車", spot: "梅田（15:00 後可入住 Hotel Geometiq Osaka Umeda）", stay: "全天" }
+        ],
+        "12-30": [
+          { time: "10:00", transport: "機場快線/電車", spot: "梅田", stay: "3小時" },
+          { time: "13:00", transport: "步行", spot: "梅田", stay: "3小時" },
+          { time: "16:00", transport: "地鐵", spot: "大阪-京都", stay: "1.5小時" },
+          { time: "19:00", transport: "步行", spot: "四條河原町", stay: "2-3小時" }
+        ],
+        "12-31": [
+          { time: "09:00", transport: "巴士", spot: "天橋立/伊根", stay: "約6小時" },
+          { time: "19:00", transport: "步行", spot: "八坂神社-白朮詣", stay: "2小時" }
+        ],
+        "01-01": [
+          { time: "10:00", transport: "步行", spot: "祇園/四條河原町", stay: "3小時" },
+          { time: "13:00", transport: "步行", spot: "祇園/四條河原町", stay: "2小時" },
+          { time: "15:00", transport: "機場快線/電車", spot: "京都-大阪（入住東橫INN 大阪難波）", stay: "1.5小時" },
+          { time: "19:00", transport: "步行", spot: "難波", stay: "2小時" }
+        ],
+        "01-02": [
+          { time: "10:00", transport: "地鐵", spot: "門真outlet/costco", stay: "5小時" },
+          { time: "16:00", transport: "地鐵", spot: "心齋橋/道頓堀/難波", stay: "4-5小時" }
+        ],
+        "01-03": [
+          { time: "10:00", transport: "步行", spot: "心齋橋/道頓堀", stay: "3小時" },
+          { time: "14:00", transport: "飛機", spot: "KIX->TPE JX823 (14:00-16:20)", stay: "2小時20分" },
+          { time: "16:20", transport: "飛機", spot: "16:20 到台灣", stay: "-" }
+        ]
+      },
+      expenses: [],
+      packing: [
+        { text: "護照（效期6個月以上）", done: false },
+        { text: "機票與飯店訂房確認單", done: false },
+        { text: "保暖外套、發熱衣、圍巾、手套", done: false },
+        { text: "韓國轉接頭（Type C/F）", done: false },
+        { text: "行動電源與充電線", done: false },
+        { text: "T-money 卡 / ICOCA", done: false },
+        { text: "常備藥品與保濕用品", done: false }
+      ],
+      spots: [
+        { city: "首爾", name: "光化門耶誕市集 / 漢江聖誕市集", note: "12/25–12/26 晚上" },
+        { city: "首爾", name: "清溪川(寶可夢) ＆ 市廳(溜冰)", note: "12/28 下午至晚上" },
+        { city: "京都", name: "天橋立/伊根 ＆ 八坂神社-白朮詣", note: "12/31 跨年前" },
+        { city: "大阪", name: "門真outlet/costco ＆ 心齋橋/道頓堀/難波", note: "01/02 全日" }
+      ],
+      notes: { transportNote: "" }
+    };
+
+    let state = loadState();
+    let currentDay = "12-25";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem("trip_handbook_2026_v5");
+        return raw ? JSON.parse(raw) : structuredClone(DEFAULT_DATA);
+      } catch {
+        return structuredClone(DEFAULT_DATA);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem("trip_handbook_2026_v5", JSON.stringify(state));
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.getElementById("tab-" + tabId).classList.add("active");
+    }
+
+    function renderTimeline() {
+      const el = document.getElementById("dateTimeline");
+      el.innerHTML = DAYS.map(d => `
+        <div class="day-pill ${d.key === currentDay ? 'active' : ''}" onclick="selectDay('${d.key}')">
+          <div class="d-date">${d.label}</div>
+          <div class="d-city">${d.city}</div>
+        </div>
+      `).join("");
+      renderDayItinerary();
+    }
+
+    function selectDay(key) {
+      currentDay = key;
+      renderTimeline();
+    }
+
+    function getSortedDayItinerary() {
+      return (state.itinerary[currentDay] || []).slice().sort((a, b) => a.time.localeCompare(b.time));
+    }
+
+    function renderDayItinerary() {
+      const dayObj = DAYS.find(d => d.key === currentDay);
+      document.getElementById("dayHotelBanner").innerHTML = `<strong>當日住宿：</strong>${dayObj.hotel}`;
+      document.getElementById("dayMealsRow").innerHTML = `
+        <span class="meal-chip">早餐：${dayObj.breakfast}</span>
+        <span class="meal-chip">午餐：${dayObj.lunch}</span>
+        <span class="meal-chip">晚餐：${dayObj.dinner}</span>
+      `;
+      const list = getSortedDayItinerary();
+      const el = document.getElementById("itineraryList");
+      if (!list.length) {
+        el.innerHTML = `<div class="empty-hint">這天尚未安排行程，可由下方表單新增。</div>`;
+        return;
+      }
+      el.innerHTML = list.map((item, idx) => `
+        <div class="itinerary-item">
+          <div class="i-time">${item.time || '--:--'}</div>
+          <div>
+            <span class="i-transport">${escapeHtml(item.transport)}</span>
+            <strong>${escapeHtml(item.spot)}</strong>
+            <div class="i-meta">
+              <span>預計停留：${escapeHtml(item.stay || '-')}</span>
+              <button class="btn btn-sm btn-outline" onclick="editItinerary(${idx})">編輯</button>
+              <button class="btn btn-sm btn-outline" style="border-color:#cbd5e1;color:#64748b;" onclick="deleteItinerary(${idx})">刪除</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addItinerary() {
+      const time = document.getElementById("itTime").value || "10:00";
+      const transport = document.getElementById("itTransport").value;
+      const spot = document.getElementById("itSpot").value.trim();
+      const stay = document.getElementById("itStay").value.trim();
+      if (!spot) return alert("請輸入景點或活動名稱");
+      if (!state.itinerary[currentDay]) state.itinerary[currentDay] = [];
+      state.itinerary[currentDay].push({ time, transport, spot, stay });
+      saveState();
+      document.getElementById("itSpot").value = "";
+      document.getElementById("itStay").value = "";
+      renderDayItinerary();
+    }
+
+    function editItinerary(idx) {
+      const list = getSortedDayItinerary();
+      const target = list[idx];
+      if (!target) return;
+      const time = prompt("時間 (HH:MM)：", target.time);
+      if (time === null) return;
+      const transport = prompt("交通方式（地鐵/巴士/計程車/步行/機場快線/電車/飛機）：", target.transport);
+      if (transport === null) return;
+      const spot = prompt("景點 / 活動名稱：", target.spot);
+      if (spot === null || !spot.trim()) return;
+      const stay = prompt("預計停留時間：", target.stay || "");
+      if (stay === null) return;
+      list[idx] = {
+        time: time.trim() || target.time,
+        transport: transport.trim() || target.transport,
+        spot: spot.trim(),
+        stay: stay.trim()
+      };
+      state.itinerary[currentDay] = list;
+      saveState();
+      renderDayItinerary();
+    }
+
+    function deleteItinerary(idx) {
+      const list = getSortedDayItinerary();
+      list.splice(idx, 1);
+      state.itinerary[currentDay] = list;
+      saveState();
+      renderDayItinerary();
+    }
+
+    function toggleCustomCategory() {
+      const sel = document.getElementById("exCategory");
+      const inp = document.getElementById("exCustomCategory");
+      inp.style.display = sel.value === "custom" ? "block" : "none";
+    }
+
+    function addExpense() {
+      const date = document.getElementById("exDate").value;
+      const item = document.getElementById("exItem").value.trim();
+      const selCat = document.getElementById("exCategory").value;
+      const customCat = document.getElementById("exCustomCategory").value.trim();
+      const category = selCat === "custom" ? (customCat || "其他") : selCat;
+      const amount = parseFloat(document.getElementById("exAmount").value);
+      const currency = document.getElementById("exCurrency").value;
+      const payer = document.getElementById("exPayer").value.trim() || "旅伴A";
+      if (!item || isNaN(amount) || amount <= 0) return alert("請填寫項目與正確金額");
+      state.expenses.push({ date, item, category, amount, currency, payer });
+      saveState();
+      document.getElementById("exItem").value = "";
+      document.getElementById("exAmount").value = "";
+      document.getElementById("exCustomCategory").value = "";
+      renderExpenses();
+    }
+
+    function deleteExpense(idx) {
+      state.expenses.splice(idx, 1);
+      saveState();
+      renderExpenses();
+    }
+
+    function renderExpenses() {
+      const totals = { TWD: 0, KRW: 0, JPY: 0 };
+      const payers = {};
+      const byCurrencyPayer = { TWD: {}, KRW: {}, JPY: {} };
+      state.expenses.forEach(e => {
+        totals[e.currency] = (totals[e.currency] || 0) + e.amount;
+        const pk = `${e.payer} (${e.currency})`;
+        payers[pk] = (payers[pk] || 0) + e.amount;
+        byCurrencyPayer[e.currency][e.payer] = (byCurrencyPayer[e.currency][e.payer] || 0) + e.amount;
+      });
+
+      document.getElementById("expenseSummary").innerHTML = `
+        <div class="summary-box"><div class="label">台幣總計 (TWD)</div><div class="val">$${totals.TWD.toLocaleString()}</div></div>
+        <div class="summary-box"><div class="label">韓元總計 (KRW)</div><div class="val">₩${totals.KRW.toLocaleString()}</div></div>
+        <div class="summary-box"><div class="label">日圓總計 (JPY)</div><div class="val">¥${totals.JPY.toLocaleString()}</div></div>
+        ${Object.entries(payers).map(([k, v]) => `
+          <div class="summary-box" style="background:#fff;"><div class="label">${escapeHtml(k)} 墊付</div><div class="val" style="font-size:1rem;">${v.toLocaleString()}</div></div>
+        `).join("")}
+      `;
+
+      const splitLines = [];
+      Object.entries(byCurrencyPayer).forEach(([curr, map]) => {
+        const entries = Object.entries(map);
+        if (entries.length >= 2) {
+          const sum = entries.reduce((acc, [, v]) => acc + v, 0);
+          const avg = sum / 2;
+          const details = entries.map(([p, v]) => `${escapeHtml(p)} 墊付 ${v.toLocaleString()}`).join("、");
+          const diffText = entries.map(([p, v]) => {
+            const diff = v - avg;
+            if (Math.abs(diff) < 0.01) return `${escapeHtml(p)} 已打平`;
+            return diff > 0 ? `${escapeHtml(p)} 應收回 ${diff.toLocaleString()}` : `${escapeHtml(p)} 應付 ${Math.abs(diff).toLocaleString()}`;
+          }).join("；");
+          splitLines.push(`<div><strong>${curr}</strong>（每人平均 ${avg.toLocaleString()}）：${details} → ${diffText}</div>`);
+        }
+      });
+
+      document.getElementById("splitSummary").innerHTML = splitLines.length
+        ? `<div class="card-title" style="font-size:0.95rem;margin-bottom:6px;">雙人分帳試算</div><div class="card-sub" style="color:var(--text);">${splitLines.join("")}</div>`
+        : `<div class="card-sub">新增兩位付款人的同一幣別花費後，將自動顯示雙人分帳試算。</div>`;
+
+      const tbody = document.getElementById("expenseTableBody");
+      if (!state.expenses.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="empty-hint">目前尚無記帳資料</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = state.expenses.map((e, idx) => `
+        <tr>
+          <td>${e.date}</td>
+          <td>${escapeHtml(e.item)}</td>
+          <td>${escapeHtml(e.category)}</td>
+          <td><strong>${e.currency} ${e.amount.toLocaleString()}</strong></td>
+          <td>${escapeHtml(e.payer)}</td>
+          <td><button class="btn btn-sm btn-danger" onclick="deleteExpense(${idx})">刪除</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function renderPacking() {
+      const el = document.getElementById("packingList");
+      const total = state.packing.length;
+      const done = state.packing.filter(i => i.done).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("packingPercent").textContent = `${pct}% (${done}/${total})`;
+      document.getElementById("packingBar").style.width = `${pct}%`;
+      if (!total) {
+        el.innerHTML = `<div class="empty-hint">行李清單為空。</div>`;
+        return;
+      }
+      el.innerHTML = state.packing.map((item, idx) => `
+        <div class="check-item">
+          <input type="checkbox" ${item.done ? 'checked' : ''} onchange="togglePacking(${idx})" />
+          <span class="check-text ${item.done ? 'done' : ''}">${escapeHtml(item.text)}</span>
+          <button class="btn btn-sm btn-outline" onclick="editPacking(${idx})">編輯</button>
+          <button class="btn btn-sm btn-danger" onclick="deletePacking(${idx})">刪除</button>
+        </div>
+      `).join("");
+    }
+
+    function addPacking() {
+      const input = document.getElementById("packInput");
+      const text = input.value.trim();
+      if (!text) return;
+      state.packing.push({ text, done: false });
+      input.value = "";
+      saveState();
+      renderPacking();
+    }
+
+    function togglePacking(idx) {
+      state.packing[idx].done = !state.packing[idx].done;
+      saveState();
+      renderPacking();
+    }
+
+    function editPacking(idx) {
+      const next = prompt("編輯項目：", state.packing[idx].text);
+      if (next !== null && next.trim()) {
+        state.packing[idx].text = next.trim();
+        saveState();
+        renderPacking();
+      }
+    }
+
+    function deletePacking(idx) {
+      state.packing.splice(idx, 1);
+      saveState();
+      renderPacking();
+    }
+
+    function addSpot() {
+      const city = document.getElementById("spotCity").value;
+      const name = document.getElementById("spotName").value.trim();
+      const note = document.getElementById("spotNote").value.trim();
+      if (!name) return alert("請輸入地點名稱");
+      state.spots.push({ city, name, note });
+      saveState();
+      document.getElementById("spotName").value = "";
+      document.getElementById("spotNote").value = "";
+      renderSpots();
+    }
+
+    function deleteSpot(idx) {
+      state.spots.splice(idx, 1);
+      saveState();
+      renderSpots();
+    }
+
+    function renderSpots() {
+      const el = document.getElementById("spotsGrid");
+      if (!state.spots.length) {
+        el.innerHTML = `<div class="card empty-hint" style="grid-column:1/-1;">尚未新增打卡地點</div>`;
+        return;
+      }
+      el.innerHTML = state.spots.map((s, idx) => `
+        <div class="card">
+          <span class="pill">${s.city}</span>
+          <div class="card-title">${escapeHtml(s.name)}</div>
+          <div class="card-sub" style="margin-bottom:8px;">${escapeHtml(s.note || '無備註')}</div>
+          <button class="btn btn-sm btn-danger" onclick="deleteSpot(${idx})">刪除</button>
+        </div>
+      `).join("");
+    }
+
+    function saveNote(id) {
+      state.notes[id] = document.getElementById(id).value;
+      saveState();
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "trip-handbook-2026.json";
+      a.click();
+    }
+
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          state = JSON.parse(ev.target.result);
+          saveState();
+          init();
+          alert("已匯入旅伴更新資料！");
+        } catch {
+          alert("JSON 檔案格式不正確");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetToImage() {
+      if (!confirm("確定要重設為最新照片中的預設行程嗎？")) return;
+      state = structuredClone(DEFAULT_DATA);
+      saveState();
+      init();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[m]));
+    }
+
+    function init() {
+      renderTimeline();
+      renderExpenses();
+      renderPacking();
+      renderSpots();
+      document.getElementById("transportNote").value = state.notes?.transportNote || "";
+    }
+
+    init();
+  </script>
+</body>
+</html>
